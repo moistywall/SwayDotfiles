@@ -52,7 +52,7 @@ local fileManager = "dolphin"
 --
 hl.on("hyprland.start", function () 
   hl.exec_cmd("waybar & hyprpaper")
-  hl.exec_cmd("fcitx -d")
+  hl.exec_cmd("fcitx5 -d")
 end)
 
 -------------------------------

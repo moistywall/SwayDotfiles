@@ -1,4 +1,6 @@
 export PATH="$HOME/.local/bin:$PATH"
+export EDITOR=hx
+export VISUAL=hx
 
 # Zsh history
 HISTFILE=$HOME/.zsh_history

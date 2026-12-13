@@ -1,23 +1,60 @@
 import Quickshell
 import QtQuick
+import QtQuick.Shapes
+import Quickshell.Wayland
 
 PanelWindow {
+    id: corner
+    
     anchors {
-        bottom: true
-        right: true
+        top: true
+        left: true
     }
 
-    implicitWidth: 240
-    implicitHeight: 60
+    implicitWidth: 30
+    implicitHeight: 30
 
-    color: "#202020"
+    color: "transparent"
+
     exclusionMode: ExclusionMode.Ignore
 
-    Text {
-        anchors.centerIn: parent
-        text: "My Desktop"
-        color: "#b00020"
-        font.pixelSize: 18
-    }
+    WlrLayershell.layer: WlrLayer.Bottom
+    WlrLayershell.namespace: "screen-corner"
+
+    mask: Region {}
     
+    Shape {
+        anchors.fill: parent
+    
+        ShapePath {
+            strokeWidth: -1
+            fillColor: "black"
+    
+            startX: 0
+            startY: 0
+    
+            PathLine {
+                x: corner.width
+                y: 0
+            }
+    
+            PathArc {
+                x: 0
+                y: corner.height
+    
+                radiusX: corner.width
+                radiusY: corner.height
+    
+                direction: PathArc.Counterclockwise 
+            }
+    
+    
+        }
+    
+        PathLine {
+            x: 0
+            y: 0
+        }
+    
+    }
 }
